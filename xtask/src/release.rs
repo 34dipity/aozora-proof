@@ -985,16 +985,16 @@ fn check_release_reviewers(environment: &Value) -> Result<(), String> {
         .find(|rule| rule.get("type").and_then(Value::as_str) == Some("required_reviewers"))
         .and_then(|rule| rule.get("reviewers"))
         .and_then(Value::as_array)
-        .ok_or_else(|| "release Environment requires reviewer P4suta".to_owned())?;
+        .ok_or_else(|| "release Environment requires reviewer 34dipity".to_owned())?;
     let has_maintainer = reviewers.iter().any(|reviewer| {
         reviewer
             .get("reviewer")
             .and_then(|value| value.get("login"))
             .and_then(Value::as_str)
-            == Some("P4suta")
+            == Some("34dipity")
     });
     if !has_maintainer {
-        return Err("release Environment requires reviewer P4suta".to_owned());
+        return Err("release Environment requires reviewer 34dipity".to_owned());
     }
     let prevents_self_review = protection_rules
         .iter()
@@ -1170,6 +1170,26 @@ mod tests {
         assert_eq!(
             replace_action_references("  - uses: 34dipity/aozora-proof/action@v0.1.0\n", "0.1.1"),
             Ok("  - uses: 34dipity/aozora-proof/action@v0.1.1\n".to_owned())
+        );
+    }
+
+    #[test]
+    fn release_environment_accepts_only_the_maintainer_as_reviewer() {
+        let reviews = ["34dipity", "another-login"].map(|login| {
+            check_release_reviewers(&serde_json::json!({
+                "protection_rules": [{
+                    "type": "required_reviewers",
+                    "prevent_self_review": false,
+                    "reviewers": [{"type": "User", "reviewer": {"login": login}}]
+                }]
+            }))
+        });
+        assert_eq!(
+            reviews,
+            [
+                Ok(()),
+                Err("release Environment requires reviewer 34dipity".to_owned())
+            ]
         );
     }
 
