@@ -35,7 +35,7 @@
 	</main>
 
 	<footer class="mt-8 border-t border-line pt-6 pb-10 text-sm text-muted">
-		<a class="text-accent" href="https://github.com/P4suta/aozora-proof">GitHub</a> · Apache-2.0 OR
-		MIT
+		<a class="text-accent" href="https://github.com/34dipity/aozora-proof">GitHub</a> · Apache-2.0
+		OR MIT
 	</footer>
 </div>
