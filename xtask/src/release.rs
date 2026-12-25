@@ -1184,19 +1184,19 @@ mod tests {
             .take_while(|line| *line != ")")
             .map(str::trim)
             .collect::<Vec<_>>();
-        let copy = std::env::temp_dir().join(format!("release-sync-{}", std::process::id()));
+        let directory = tempfile::tempdir().expect("temporary directory");
+        let copy = directory.path();
         for file in &listed {
             let target = copy.join(file);
             fs::create_dir_all(target.parent().expect("directory")).expect("new directory");
             fs::copy(checkout.join(file), target).expect("copy");
         }
 
-        let outcome = sync(&copy, &Version::parse("999.0.0").expect("version"));
+        let outcome = sync(copy, &Version::parse("999.0.0").expect("version"));
         let unchanged = listed
             .iter()
             .filter(|file| read(checkout.join(file)) == read(copy.join(file)))
             .collect::<Vec<_>>();
-        fs::remove_dir_all(&copy).expect("removal of the copy");
         assert_eq!((outcome, unchanged), (Ok(()), Vec::new()));
     }
 
