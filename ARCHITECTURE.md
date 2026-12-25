@@ -1,10 +1,7 @@
 # Architecture
 
-`aozora-proof` adds submission policy around the
-[`aozora`](https://github.com/P4suta/aozora) parser. The parser remains
-responsible for notation syntax and original-source diagnostics; this
-repository owns character facts, submission requirements, fix safety, and
-presentation.
+`aozora-proof` adds submission policy around the [`aozora`](https://github.com/34dipity/aozora) parser.
+The parser remains responsible for notation syntax and original-source diagnostics; this repository owns character facts, submission requirements, fix safety, and presentation.
 
 ```text
 CLI ─────┐

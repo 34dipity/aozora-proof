@@ -8,9 +8,8 @@ as its code of conduct.
 
 Reports of unacceptable behaviour can reach the maintainer privately:
 
-1. **GitHub private security advisory** —
-   <https://github.com/P4suta/aozora-proof/security/advisories/new>. Mark the
-   report title clearly as a conduct concern.
+1. **GitHub private security advisory** — <https://github.com/34dipity/aozora-proof/security/advisories/new>.
+   Mark the report title clearly as a conduct concern.
 2. The standard GitHub reporting tools on individual comments or accounts.
 
 All reports are handled confidentially.
