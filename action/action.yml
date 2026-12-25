@@ -65,7 +65,7 @@ runs:
         esac
         package="aozora-proof-${tag}-${target}"
         archive="${package}.tar.gz"
-        repository="${ACTION_REPOSITORY:-P4suta/aozora-proof}"
+        repository="${ACTION_REPOSITORY:-34dipity/aozora-proof}"
         base_url="https://github.com/${repository}/releases/download/${tag}"
         install_dir="${RUNNER_TEMP}/aozora-proof-${version}"
         mkdir -p "$install_dir"
