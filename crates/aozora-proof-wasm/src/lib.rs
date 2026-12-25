@@ -173,6 +173,17 @@ mod tests {
     }
 
     #[test]
+    fn web_footer_links_the_package_repository() {
+        let layout = include_str!("../../../web/src/routes/+layout.svelte");
+        let links = layout
+            .split('"')
+            .filter(|part| part.starts_with("https://github.com/"))
+            .collect::<Vec<_>>();
+        assert_eq!(links, [env!("CARGO_PKG_REPOSITORY")]);
+        assert_eq!(links, ["https://github.com/34dipity/aozora-proof"]);
+    }
+
+    #[test]
     fn schema_version_is_two() {
         assert_eq!(schema_version(), 2);
     }

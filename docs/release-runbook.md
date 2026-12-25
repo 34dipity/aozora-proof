@@ -8,24 +8,20 @@ published.
 
 These are the only settings not applied by repository code:
 
-1. Create the `release-please` Environment. Allow only `main`, require no
-   reviewer, and add `RELEASE_PLEASE_APP_ID` and
-   `RELEASE_PLEASE_APP_PRIVATE_KEY`. Store the GitHub App **Client ID** (the
-   current recommended identifier; the secret name is retained for interface
-   compatibility) in `RELEASE_PLEASE_APP_ID`.
-2. Grant that GitHub App Contents, Pull requests, and Issues read/write access
-   to this repository. Do not create a PAT.
-3. Create the `release` Environment. Allow only tags matching `v*`, require
-   reviewer `P4suta`, allow self-review, and add no secrets.
-4. Apply [the main ruleset](../.github/rulesets/main.json) and
-   [the tag ruleset](../.github/rulesets/tags.json) with the repository ruleset
-   API or GitHub settings.
+1. Create the `release-please` Environment.
+   Allow only `main`, require no reviewer, and add `RELEASE_PLEASE_APP_ID` and `RELEASE_PLEASE_APP_PRIVATE_KEY`.
+   Store the GitHub App **Client ID** (the current recommended identifier; the secret name is retained for interface compatibility) in `RELEASE_PLEASE_APP_ID`.
+2. Grant that GitHub App Contents, Pull requests, and Issues read/write access to this repository.
+   Do not create a PAT.
+3. Create the `release` Environment.
+   Allow only tags matching `v*`, require reviewer `34dipity`, allow self-review, and add no secrets.
+4. Apply [the main ruleset](../.github/rulesets/main.json) and [the tag ruleset](../.github/rulesets/tags.json) with the repository ruleset API or GitHub settings.
 5. Enable release immutability in Settings → General → Releases.
 
 After setup, run:
 
 ```console
-$ just release-preflight --repository P4suta/aozora-proof --commit "$(git rev-parse HEAD)"
+$ just release-preflight --repository 34dipity/aozora-proof --commit "$(git rev-parse HEAD)"
 ```
 
 ## Normal release

@@ -229,6 +229,11 @@ fn sarif_declares_unicode_columns_encoding_authority_and_fix() -> Result<(), Tes
         run.get("columnKind").and_then(serde_json::Value::as_str),
         Some("unicodeCodePoints")
     );
+    assert_eq!(
+        run.pointer("/tool/driver/informationUri")
+            .and_then(serde_json::Value::as_str),
+        Some("https://github.com/34dipity/aozora-proof")
+    );
     assert!(
         run.get("artifacts")
             .and_then(serde_json::Value::as_array)

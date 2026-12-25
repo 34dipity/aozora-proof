@@ -222,7 +222,7 @@ fn sarif(documents: &[Document]) -> Result<String, RenderError> {
                 "driver": {
                     "name": "aozora-proof",
                     "version": env!("CARGO_PKG_VERSION"),
-                    "informationUri": "https://github.com/P4suta/aozora-proof",
+                    "informationUri": "https://github.com/34dipity/aozora-proof",
                     "rules": rules.into_values().collect::<Vec<_>>(),
                 }
             },

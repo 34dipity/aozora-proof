@@ -16,12 +16,12 @@ The [official checklist](https://www.aozora.gr.jp/KOSAKU/textfile_checklist/) an
 Install the unpublished development version from source:
 
 ```sh
-git clone https://github.com/P4suta/aozora-proof.git
+git clone https://github.com/34dipity/aozora-proof.git
 cd aozora-proof
 cargo install --locked --path crates/aozora-proof-cli --bin aozora-proof
 ```
 
-Published archives will appear in [GitHub Releases](https://github.com/P4suta/aozora-proof/releases).
+Published archives will appear in [GitHub Releases](https://github.com/34dipity/aozora-proof/releases).
 Each archive includes the binary, manual page, shell completions, licenses, and its SHA-256 file.
 Releases also publish an aggregate checksum, SBOM, and GitHub artifact attestation.
 
@@ -117,7 +117,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-  - uses: P4suta/aozora-proof/action@v0.1.0
+  - uses: 34dipity/aozora-proof/action@v0.1.0
     with:
       files: "**/*.txt"
       orthography: mixed
@@ -135,7 +135,7 @@ It uses the release binary already on `PATH` and does not build the private crat
 `./bootstrap.sh` provisions the pinned environment, `just --list` documents the development commands, and `just ci` is the pre-push gate.
 See [CONTRIBUTING](../CONTRIBUTING.md), [architecture](../ARCHITECTURE.md), and [ADR 0005](adr/0005-submission-proofreading-cli.md).
 
-The static [web app](https://p4suta.github.io/aozora-proof/) uses the same schema-v2 catalog through WebAssembly.
+The static [web app](https://34dipity.github.io/aozora-proof/) uses the same schema-v2 catalog through WebAssembly.
 
 ## License
 

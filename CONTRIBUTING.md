@@ -10,7 +10,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
 - **Host toolchain.** Everything runs on host `cargo` — no Docker required.
   The toolchain is pinned by [`rust-toolchain.toml`](./rust-toolchain.toml).
 - **No warning suppressions.** An `#[allow(...)]` needs a `reason = "…"`; CI runs clippy with `-D warnings`.
-- **The notation level belongs upstream.** `aozora-proof` consumes the [`aozora`](https://github.com/P4suta/aozora) parser (from crates.io) for ruby / bouten / 外字 resolution / diagnostics.
+- **The notation level belongs upstream.** `aozora-proof` consumes the [`aozora`](https://github.com/34dipity/aozora) parser (from crates.io) for ruby / bouten / 外字 resolution / diagnostics.
   Parser changes land there, not here; this repo owns the **character level** only.
 - **Conventional Commits**, enforced by the `commit-msg` hook.
 

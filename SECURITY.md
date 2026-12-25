@@ -2,9 +2,8 @@
 
 ## Reporting a vulnerability
 
-Please do **not** open a public issue for security reports. Instead open a
-private advisory at
-<https://github.com/P4suta/aozora-proof/security/advisories/new>.
+Please do **not** open a public issue for security reports.
+Instead open a private advisory at <https://github.com/34dipity/aozora-proof/security/advisories/new>.
 
 Include where possible:
 
@@ -14,11 +13,9 @@ Include where possible:
 
 ## Scope
 
-`aozora-proof` parses and classifies untrusted text. Of particular interest:
-panics, unbounded memory or time, or a misclassification that could let a CI
-gate pass malformed text. The notation parser itself lives in the sibling
-[`aozora`](https://github.com/P4suta/aozora) repository — parser-level issues
-belong there.
+`aozora-proof` parses and classifies untrusted text.
+Of particular interest: panics, unbounded memory or time, or a misclassification that could let a CI gate pass malformed text.
+The notation parser itself lives in the sibling [`aozora`](https://github.com/34dipity/aozora) repository — parser-level issues belong there.
 
 ## Response
 
