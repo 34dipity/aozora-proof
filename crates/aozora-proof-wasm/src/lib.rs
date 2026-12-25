@@ -180,6 +180,7 @@ mod tests {
             .filter(|part| part.starts_with("https://github.com/"))
             .collect::<Vec<_>>();
         assert_eq!(links, [env!("CARGO_PKG_REPOSITORY")]);
+        assert_eq!(links, ["https://github.com/34dipity/aozora-proof"]);
     }
 
     #[test]
