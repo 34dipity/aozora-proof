@@ -1174,6 +1174,33 @@ mod tests {
     }
 
     #[test]
+    fn the_commit_script_lists_exactly_the_files_that_the_sync_writes() {
+        let checkout = workspace_root().expect("workspace root");
+        let script = read(checkout.join(".github/scripts/commit-release-sync.sh")).expect("script");
+        let listed = script
+            .lines()
+            .skip_while(|line| *line != "allowed=(")
+            .skip(1)
+            .take_while(|line| *line != ")")
+            .map(str::trim)
+            .collect::<Vec<_>>();
+        let copy = std::env::temp_dir().join(format!("release-sync-{}", std::process::id()));
+        for file in &listed {
+            let target = copy.join(file);
+            fs::create_dir_all(target.parent().expect("directory")).expect("new directory");
+            fs::copy(checkout.join(file), target).expect("copy");
+        }
+
+        let outcome = sync(&copy, &Version::parse("999.0.0").expect("version"));
+        let unchanged = listed
+            .iter()
+            .filter(|file| read(checkout.join(file)) == read(copy.join(file)))
+            .collect::<Vec<_>>();
+        fs::remove_dir_all(&copy).expect("removal of the copy");
+        assert_eq!((outcome, unchanged), (Ok(()), Vec::new()));
+    }
+
+    #[test]
     fn release_environment_accepts_only_the_maintainer_as_reviewer() {
         let reviews = ["34dipity", "another-login"].map(|login| {
             check_release_reviewers(&serde_json::json!({

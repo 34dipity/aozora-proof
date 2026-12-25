@@ -11,7 +11,7 @@ mapfile -t changed < <(git diff --name-only)
 allowed=(
     Cargo.lock
     Cargo.toml
-    README.md
+    docs/README.md
     fuzz/Cargo.lock
 )
 for path in "${changed[@]}"; do
