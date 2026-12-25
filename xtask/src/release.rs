@@ -309,7 +309,7 @@ fn replace_workspace_version(contents: &str, version: &str) -> Result<String, St
 }
 
 fn replace_action_references(contents: &str, version: &str) -> Result<String, String> {
-    let marker = "P4suta/aozora-proof/action@v";
+    let marker = "34dipity/aozora-proof/action@v";
     let mut replacements = 0_u32;
     let mut result = String::with_capacity(contents.len());
     for line in contents.lines() {
@@ -1163,6 +1163,14 @@ mod tests {
         let actual = replace_lock_versions(input, "0.1.1").expect("lockfile sync");
         assert!(actual.contains("name = \"aozora-proof-core\"\nversion = \"0.1.1\""));
         assert!(actual.contains("name = \"other\"\nversion = \"0.1.0\""));
+    }
+
+    #[test]
+    fn action_reference_sync_updates_the_published_action() {
+        assert_eq!(
+            replace_action_references("  - uses: 34dipity/aozora-proof/action@v0.1.0\n", "0.1.1"),
+            Ok("  - uses: 34dipity/aozora-proof/action@v0.1.1\n".to_owned())
+        );
     }
 
     #[test]
